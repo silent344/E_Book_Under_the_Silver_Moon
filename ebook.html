@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Under the Silver Moon — Illustrated Ebook</title>
+<style>
+  @page {
+    size: 6in 9in;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    background: #140b12;
+    color: #2b1a1d;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 6in;
+    height: 9in;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    background: #faf4ea;
+  }
+
+  .full-img-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .book-frame {
+    position: absolute;
+    inset: 0.42in;
+    border: 1.1pt solid rgba(217, 180, 115, 0.72);
+    padding: 0.5in 0.42in;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 2;
+  }
+
+  .ornament {
+    color: #e4c07a;
+    letter-spacing: 0.22em;
+    font-size: 9pt;
+    margin-bottom: 0.14in;
+  }
+  .ornament-gold {
+    color: #b88b4a;
+    font-size: 8.5pt;
+    letter-spacing: 0.2em;
+    margin: 0.14in 0;
+    text-align: center;
+  }
+  .ornament-gold.left {
+    text-align: left;
+    color: #d9b473;
+    margin: 0.1in 0 0.22in;
+  }
+  .ornament-gold.small {
+    text-align: left;
+    font-size: 7.5pt;
+    margin: 0.08in 0 0.14in;
+  }
+
+  /* ---------- FRONT COVER ---------- */
+  .cover-page {
+    background: #0d1020;
+  }
+  .cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 16%;
+    transform: scale(1.03);
+  }
+  .cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(10, 8, 20, 0.92) 0%,
+      rgba(10, 8, 20, 0.55) 36%,
+      rgba(10, 8, 20, 0.12) 68%,
+      rgba(10, 8, 20, 0.52) 100%
+    );
+  }
+  .cover-top {
+    text-align: center;
+    font-size: 8pt;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #e8cc94;
+    text-shadow: none;
+  }
+  .cover-bottom {
+    text-align: center;
+  }
+  .cover-page h1 {
+    font-size: 38pt;
+    font-weight: normal;
+    line-height: 1.04;
+    color: #fdf7ec;
+    text-shadow: none;
+    margin-bottom: 0.14in;
+  }
+  .cover-subtitle {
+    font-style: italic;
+    font-size: 11.2pt;
+    color: #f3e2c2;
+    margin-bottom: 0.22in;
+  }
+  .cover-meta {
+    font-size: 7.5pt;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #e4c07a;
+  }
+
+  /* ---------- TABLE OF CONTENTS (PAGE 2) ---------- */
+  .toc-page {
+    background: #0d1020;
+  }
+  .toc-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% 18%;
+    transform: scale(1.06);
+  }
+  .toc-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 8, 20, 0.86) 0%,
+      rgba(13, 9, 22, 0.78) 65%,
+      rgba(10, 7, 16, 0.90) 100%
+    );
+  }
+  .toc-frame-inner {
+    justify-content: space-between;
+  }
+  .kicker {
+    display: block;
+    font-size: 7.5pt;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #e4c07a;
+    margin-bottom: 0.06in;
+  }
+  .toc-head h2 {
+    font-size: 27pt;
+    font-weight: normal;
+    color: #fdf7ec;
+  }
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.17in;
+    margin-bottom: auto;
+    margin-top: 0.12in;
+  }
+  .toc-row {
+    display: flex;
+    align-items: baseline;
+    font-size: 9.8pt;
+    color: #fdf7ec;
+    text-shadow: none;
+  }
+  .toc-num {
+    color: #e4c07a;
+    font-weight: bold;
+    font-size: 7.4pt;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-width: 0.72in;
+  }
+  .toc-title {
+    font-style: italic;
+    white-space: nowrap;
+  }
+  .toc-dots {
+    flex: 1;
+    border-bottom: 0.7pt dotted rgba(217, 180, 115, 0.55);
+    margin: 0 0.09in;
+  }
+  .toc-pg {
+    font-size: 8.6pt;
+    color: #e8cc94;
+    font-variant-numeric: tabular-nums;
+  }
+  .toc-footer-note {
+    text-align: center;
+    font-size: 6.8pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(235, 214, 176, 0.72);
+    border-top: 0.6pt solid rgba(217, 180, 115, 0.38);
+    padding-top: 0.14in;
+  }
+
+  /* ---------- EPIGRAPH & CAST (PAGE 3) ---------- */
+  .intro-page {
+    background: #faf4ea;
+    padding: 0.42in;
+  }
+  .intro-inner {
+    width: 100%;
+    height: 100%;
+    border: 0.9pt solid rgba(184, 139, 74, 0.55);
+    padding: 0.8in 0.55in 0.5in;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .intro-ornament {
+    color: #b88b4a;
+    font-size: 9pt;
+    letter-spacing: 0.24em;
+    margin-bottom: 0.3in;
+  }
+  .epigraph-text {
+    font-style: italic;
+    font-size: 11.8pt;
+    line-height: 1.72;
+    color: #3f1822;
+    margin-bottom: 0.2in;
+  }
+  .cast-block {
+    margin-top: 0.3in;
+    width: 100%;
+  }
+  .cast-title {
+    font-size: 7.5pt;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: #8f6532;
+    margin-bottom: 0.18in;
+  }
+  .cast-entry {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.14in;
+  }
+  .cast-entry strong {
+    font-size: 9.8pt;
+    color: #4f1221;
+    font-weight: bold;
+  }
+  .cast-entry span {
+    font-style: italic;
+    font-size: 8.6pt;
+    color: #6b4b42;
+  }
+  .intro-footer {
+    margin-top: auto;
+    font-size: 6.8pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #9e7540;
+  }
+
+  /* ---------- CHAPTER CALLIGRAPHY TITLE PAGE ---------- */
+  .ch-title-page {
+    background: #faf4ea;
+    padding: 0.42in;
+  }
+  .ch-title-frame {
+    width: 100%;
+    height: 100%;
+    border: 1pt solid rgba(184, 139, 74, 0.62);
+    padding: 0.36in 0.44in 0.28in;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    background: radial-gradient(circle at center, #fdf9f2 0%, #f6ecdc 100%);
+  }
+  .ch-title-top {
+    font-size: 7pt;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #9e7540;
+  }
+  .ch-title-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.1in;
+  }
+  .ch-title-num {
+    display: block;
+    font-size: 8.5pt;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #7c1f33;
+    font-weight: bold;
+    margin-top: 0.18in;
+    margin-bottom: 0.16in;
+  }
+  .calligraphy-title {
+    font-family: "Snell Roundhand", "Apple Chancery", "Zapfino", cursive;
+    font-size: 34pt;
+    font-weight: normal;
+    line-height: 1.24;
+    color: #4d101f;
+    margin-bottom: 0.16in;
+  }
+  .ch-title-quote {
+    font-style: italic;
+    font-size: 10.2pt;
+    line-height: 1.62;
+    color: #5b3a3e;
+    max-width: 3.9in;
+    margin-top: 0.14in;
+  }
+  .ch-title-footer {
+    border-top: 0.5pt solid rgba(184, 139, 74, 0.38);
+    padding-top: 0.1in;
+    display: flex;
+    justify-content: space-between;
+    font-size: 6.6pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9b7748;
+  }
+
+  /* ---------- FULL-BLEED IMAGE PAGES ---------- */
+  .image-page {
+    background: #140b12;
+  }
+  .image-page img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 16%;
+    display: block;
+  }
+  .img-bottom-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(14, 7, 12, 0.78) 0%,
+      rgba(14, 7, 12, 0.0) 24%
+    );
+  }
+  .img-caption {
+    position: absolute;
+    left: 0.42in;
+    right: 0.42in;
+    bottom: 0.3in;
+    display: flex;
+    flex-direction: column;
+    gap: 0.03in;
+  }
+  .cap-num {
+    font-size: 6.8pt;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #e4c07a;
+  }
+  .cap-title {
+    font-style: italic;
+    font-size: 11pt;
+    color: #fdf7ec;
+    text-shadow: none;
+  }
+
+  /* ---------- TEXT PAGES ---------- */
+  .text-page {
+    background: #faf4ea;
+    padding: 0.6in 0.6in 0.48in 0.6in;
+    display: flex;
+    flex-direction: column;
+  }
+  .chapter-head {
+    margin-bottom: 0.1in;
+  }
+  .act-label {
+    display: block;
+    font-size: 6.6pt;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #9e7540;
+    margin-bottom: 0.06in;
+  }
+  .chapter-kicker {
+    display: block;
+    font-size: 7.8pt;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: #7c1f33;
+    font-weight: bold;
+    margin-bottom: 0.04in;
+  }
+  .chapter-head h2 {
+    font-size: 20pt;
+    font-weight: normal;
+    line-height: 1.16;
+    color: #4d101f;
+  }
+  .running-head {
+    font-size: 6.6pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #9e7540;
+    border-bottom: 0.5pt solid rgba(184, 139, 74, 0.32);
+    padding-bottom: 0.08in;
+    margin-bottom: 0.22in;
+  }
+  .prose {
+    flex: 1;
+    font-size: 9.2pt;
+    line-height: 1.48;
+    color: #2b1a1d;
+    text-align: justify;
+  }
+  .prose p {
+    margin-bottom: 0.11in;
+  }
+  .first-para::first-letter {
+    float: left;
+    font-size: 32pt;
+    line-height: 0.84;
+    padding-right: 0.08in;
+    padding-top: 0.03in;
+    color: #6b1427;
+    font-weight: normal;
+  }
+  .closing-line {
+    margin-top: 0.18in;
+    font-style: italic;
+    color: #5b1424;
+    text-align: center;
+    font-size: 9.8pt;
+  }
+  .chapter-end-mark {
+    text-align: center;
+    color: #b88b4a;
+    font-size: 8pt;
+    letter-spacing: 0.22em;
+    margin-top: 0.2in;
+  }
+  .page-footer {
+    margin-top: auto;
+    padding-top: 0.1in;
+    border-top: 0.5pt solid rgba(184, 139, 74, 0.35);
+    display: flex;
+    justify-content: space-between;
+    font-size: 6.6pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9b7748;
+  }
+
+  /* ---------- INTERLUDE QUOTE PAGE ---------- */
+  .interlude-page {
+    background: #f5ecde;
+    padding: 0.6in 0.65in 0.48in;
+    display: flex;
+    flex-direction: column;
+  }
+  .interlude-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 0.2in;
+  }
+  .interlude-quote {
+    font-style: italic;
+    font-size: 13pt;
+    line-height: 1.65;
+    color: #4f1523;
+    margin: 0.16in 0;
+  }
+  .interlude-label {
+    font-size: 7pt;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: #9e7540;
+    margin-top: 0.08in;
+  }
+
+  /* ---------- BACK COVER (6in x 9in Portrait Book Size) ---------- */
+  .back-page {
+    background: #140a12;
+    color: #f4e6cc;
+    text-align: center;
+  }
+  .back-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 16%;
+    transform: scale(1.04);
+  }
+  .back-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(16, 8, 16, 0.78) 0%,
+      rgba(11, 7, 18, 0.90) 100%
+    );
+  }
+  .back-frame-inner {
+    align-items: center;
+    text-align: center;
+  }
+  .back-top-ornament {
+    color: #e4c07a;
+    letter-spacing: 0.24em;
+    font-size: 9pt;
+  }
+  .back-center {
+    max-width: 4.3in;
+  }
+  .back-quote {
+    font-style: italic;
+    font-size: 14.5pt;
+    line-height: 1.6;
+    color: #fdf7ec;
+    margin-bottom: 0.16in;
+  }
+  .back-blurb {
+    font-size: 9.6pt;
+    line-height: 1.65;
+    color: #eadbc0;
+    margin-top: 0.16in;
+  }
+  .back-fin {
+    font-size: 9.5pt;
+    letter-spacing: 0.34em;
+    color: #e4c07a;
+    margin-bottom: 0.1in;
+  }
+  .back-credit {
+    font-size: 6.8pt;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(235, 214, 176, 0.7);
+  }
+</style>
+</head>
+<body>
+
+    <section class="page cover-page">
+      <div class="full-img-wrap">
+        <img src="images/bonus_cover_alt.jpg" class="cover-img" alt="Under the Silver Moon Cover" />
+        <div class="cover-overlay"></div>
+      </div>
+      <div class="book-frame">
+        <div class="cover-top">A Royal Palace Romance</div>
+        <div class="cover-bottom">
+          <div class="ornament">✦ ── ❖ ── ✦</div>
+          <h1>Under the<br/>Silver Moon</h1>
+          <p class="cover-subtitle">A Story of Duty, Desire &amp; Moonlit Secrets</p>
+          <div class="cover-meta">Illustrated Edition</div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page toc-page">
+      <div class="full-img-wrap">
+        <img src="images/toc_bg.png" class="toc-img" alt="Table of Contents Background" />
+        <div class="toc-overlay"></div>
+      </div>
+      <div class="book-frame toc-frame-inner">
+        <div class="toc-head">
+          <span class="kicker">Contents</span>
+          <h2>Chapters</h2>
+          <div class="ornament-gold left">─── ✦ ───</div>
+        </div>
+        <div class="toc-list">
+          <div class="toc-row"><span class="toc-num">Ch. 1</span><span class="toc-title">The Night Before the Court</span><span class="toc-dots"></span><span class="toc-pg">4</span></div>
+<div class="toc-row"><span class="toc-num">Ch. 2</span><span class="toc-title">The Stranger Beneath the Arches</span><span class="toc-dots"></span><span class="toc-pg">9</span></div>
+<div class="toc-row"><span class="toc-num">Ch. 3</span><span class="toc-title">Silk, Court, and Dangerous Glances</span><span class="toc-dots"></span><span class="toc-pg">14</span></div>
+<div class="toc-row"><span class="toc-num">Ch. 4</span><span class="toc-title">The Lotus Courtyard Rain</span><span class="toc-dots"></span><span class="toc-pg">20</span></div>
+<div class="toc-row"><span class="toc-num">Ch. 5</span><span class="toc-title">Midnight in the Mirror Chamber</span><span class="toc-dots"></span><span class="toc-pg">25</span></div>
+<div class="toc-row"><span class="toc-num">Ch. 6</span><span class="toc-title">Whispers Until Dawn</span><span class="toc-dots"></span><span class="toc-pg">31</span></div>
+<div class="toc-row"><span class="toc-num">Ch. 7</span><span class="toc-title">The Whispered Betrayal</span><span class="toc-dots"></span><span class="toc-pg">36</span></div>
+<div class="toc-row"><span class="toc-num">Ch. 8</span><span class="toc-title">The Quiet Proof</span><span class="toc-dots"></span><span class="toc-pg">41</span></div>
+<div class="toc-row"><span class="toc-num">Ch. 9</span><span class="toc-title">Stay</span><span class="toc-dots"></span><span class="toc-pg">45</span></div>
+<div class="toc-row"><span class="toc-num">Epilogue</span><span class="toc-title">Queen of Her Own Night</span><span class="toc-dots"></span><span class="toc-pg">49</span></div>
+        </div>
+        <div class="toc-footer-note">Under the Silver Moon · First Illustrated Edition</div>
+      </div>
+    </section>
+    
+    <section class="page intro-page">
+      <div class="intro-inner">
+        <div class="intro-ornament">✦ ─── ❖ ─── ✦</div>
+        <p class="epigraph-text">
+          “The palace of Chandragarh did not sleep so much as it held its breath—waiting for the woman beneath the gold crown to discover what her heart kept hidden from the court.”
+        </p>
+        <div class="ornament-gold">── ✦ ──</div>
+        <div class="cast-block">
+          <p class="cast-title">Featured Characters</p>
+          <div class="cast-entry"><strong>Maharani Meher</strong><span>Sovereign of Chandragarh</span></div>
+          <div class="cast-entry"><strong>Yuvraj Devraj</strong><span>Envoy of the Southern Court</span></div>
+          <div class="cast-entry"><strong>Rajmata Vasudha</strong><span>The Watchful Grandmother</span></div>
+          <div class="cast-entry"><strong>Chitra</strong><span>Confidante &amp; Lady-in-Waiting</span></div>
+          <div class="cast-entry"><strong>Senapati Vikram</strong><span>Commander of the Garrison</span></div>
+        </div>
+        <div class="intro-footer">Chandragarh · Illustrated Royal Romance</div>
+      </div>
+    </section>
+    
+        <section class="page ch-title-page">
+          <div class="ch-title-frame">
+            <div class="ch-title-top">Act I · The Gilded Cage</div>
+            <div class="ch-title-center">
+              <div class="ornament-gold">✦ ── ❖ ── ✦</div>
+              <span class="ch-title-num">Chapter 1</span>
+              <h2 class="calligraphy-title">The Night Before the Court</h2>
+              <div class="ornament-gold">── ✦ ──</div>
+              <p class="ch-title-quote">“No one ever asked whether the woman beneath the gold was cold.”</p>
+            </div>
+            <div class="ch-title-footer">
+              <span>Under the Silver Moon</span>
+              <span>4</span>
+            </div>
+          </div>
+        </section>
+        
+        <section class="page image-page">
+          <img src="images/chapter1.jpg" alt="The Night Before the Court" />
+          <div class="img-bottom-fade"></div>
+          <div class="img-caption">
+            <span class="cap-num">Chapter 1</span>
+            <span class="cap-title">The Night Before the Court</span>
+          </div>
+        </section>
+        
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 1 · The Night Before the Court</span>
+            </div>
+            
+              <div class="prose">
+                <p class="first-para">The palace of Chandragarh did not sleep so much as it held its breath.</p><p class="">After the last flute drifted out across the courtyard gardens and the last sentry finished lighting the brass candelabras along the sandstone colonnades, a thick, velvet hush settled over the western wing. Outside the tall carved arches, the night sky stretched wide and indigo—deep enough to swallow every whisper, every doubt, every unspoken wish that a queen was not permitted to keep.</p><p class="">And above it all floated the full moon, impossibly bright, spilling liquid silver across the marble floor.</p><p class="">Maharani Meher stepped barefoot onto the balcony, letting the cool stone soothe the warmth beneath her soles. A scattering of crimson rose petals lay near the carved balustrade, left behind from the evening’s welcome ceremony. A single soft chime broke the stillness as the delicate gold anklets kissed her ankles.</p><p class="">She stood there for a moment with her eyes closed, lifting her face to the breeze. It smelled of night-blooming jasmine, warm beeswax, and the faint metallic edge of rain gathering far beyond the Aravalli hills.</p><p class="">Behind her, her thick dark brown hair drifted loose over her bare shoulders—half-caught beneath the weight of her ruby tiara, the rest tumbling in heavy, gleaming waves down her back. The candlelight found the deep maroon velvet of her royal attire, catching every stitch of gold floral embroidery, every tiny pearl that trembled along the border of her choker.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>6</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 1 · The Night Before the Court</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">She raised one slender hand and touched the ruby at the hollow of her throat.</p><p class="">By morning, the southern delegation would fill the Durbar hall. By midday, old men with ink-stained fingers and sharp ambitions would speak of borders, grain routes, and trade tolls as if a kingdom were nothing more than lines scratched on parchment. Her own commander, Senapati Vikram, had spent the past week reminding her that the crown demanded firmness—that softness in a young ruler was merely an invitation for wolves to circle closer.</p><p class=""><em>Always poised. Always serene. Always untouchable.</em></p><p class="">Meher exhaled a quiet, tired laugh into the silver dark. No one ever asked whether the woman beneath the gold was cold. No one ever wondered what it felt like to smile for a hundred eyes and still go to bed alone inside a palace built for echoes.</p><p class="">Her fingers slid down from her choker to the cold marble railing. She leaned forward slightly, gazing out toward the dark silhouette of the gardens below, letting the night strip away the armor of her title if only for one stolen hour.</p><p class="">Then, from the deep shadow of the farthest carved arch, came a sound that did not belong to the wind.</p><p class="">A slow, deliberate footstep.</p><p class="">Every royal instinct in Meher stiffened at once. Her chin lifted, her spine straightened, and her dark eyes flashed toward the gloom—expecting a guard, a servant, or perhaps Chitra arriving with a silk shawl and a scolding.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>7</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 1 · The Night Before the Court</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">Instead, the shadows parted just enough to reveal the outline of a tall stranger standing calmly beneath the glowing candelabra.</p>
+                <div class="chapter-end-mark">── ✦ ──</div>
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>8</span>
+              </div>
+            </section>
+            
+        <section class="page ch-title-page">
+          <div class="ch-title-frame">
+            <div class="ch-title-top">Act I · The Gilded Cage</div>
+            <div class="ch-title-center">
+              <div class="ornament-gold">✦ ── ❖ ── ✦</div>
+              <span class="ch-title-num">Chapter 2</span>
+              <h2 class="calligraphy-title">The Stranger Beneath the Arches</h2>
+              <div class="ornament-gold">── ✦ ──</div>
+              <p class="ch-title-quote">“I came looking for peace—and found something far more dangerous.”</p>
+            </div>
+            <div class="ch-title-footer">
+              <span>Under the Silver Moon</span>
+              <span>9</span>
+            </div>
+          </div>
+        </section>
+        
+        <section class="page image-page">
+          <img src="images/chapter2.jpg" alt="The Stranger Beneath the Arches" />
+          <div class="img-bottom-fade"></div>
+          <div class="img-caption">
+            <span class="cap-num">Chapter 2</span>
+            <span class="cap-title">The Stranger Beneath the Arches</span>
+          </div>
+        </section>
+        
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 2 · The Stranger Beneath the Arches</span>
+            </div>
+            
+              <div class="prose">
+                <p class="first-para">He did not startle when she caught him. He did not drop to his knees in flustered apology either.</p><p class="">He simply stepped forward into the silver spill of moonlight, hands clasped loosely behind his back, wearing a midnight-black sherwani edged with muted gold thread along the collar and cuffs. The candlelight traced the sharp line of his jaw and lingered in dark, remarkably calm eyes—eyes that looked at her not like a subject eyeing a monument, but like a traveler who had stumbled upon something quiet and impossible to forget.</p><p class="">He inclined his head in a slow, respectful bow, never once breaking her gaze.</p><p class="">&quot;Forgive me,&quot; he said. His voice was low, unhurried, carrying a warmth that seemed to vibrate gently against the quiet air. &quot;I was told the western terrace was empty after midnight.&quot;</p><p class="">Meher did not move from the railing. A faint, regal smile curved her lips—half challenge, half curiosity. &quot;Most men knock before entering a queen&#x27;s silence.&quot;</p><p class="">A glint of amusement softened the corners of his eyes. &quot;And most queens don&#x27;t stand barefoot on cold marble unless they&#x27;re waiting for the night to keep a secret.&quot;</p><p class="">The breeze swirled between them, lifting a loose tendril of her wavy hair across her cheek and brushing the scent of roses past his collar. For a beat, neither of them spoke. The pulse beneath the ruby at Meher&#x27;s throat gave a sudden, traitorously quick jump.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>11</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 2 · The Stranger Beneath the Arches</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">&quot;You speak boldly for a man wandering unannounced,&quot; she murmured, taking a single slow step closer. Her anklets chimed softly—one delicate note in the silence. &quot;Who are you?&quot;</p><p class="">&quot;Devraj,&quot; he answered simply. &quot;Envoy of the Southern Court.&quot;</p><p class="">Her brows rose just a fraction. &quot;Ah. The delegation arrives at sunrise, yet here you stand hours ahead of protocol.&quot;</p><p class="">&quot;I dislike meeting people for the first time in crowded rooms,&quot; Devraj replied, his gaze dipping briefly to the glint of gold along her bangles before lifting back to her eyes. &quot;Everyone wears a mask when there are courtiers watching. Even queens.&quot;</p><p class="">&quot;Especially queens,&quot; Meher corrected softly, though her tone had lost its edge.</p><p class="">He stepped closer—still keeping a careful, courteous distance, yet near enough now that she could catch the faint warmth of sandalwood and cedar clinging to his clothes. The amber glow from the tall candelabra behind him gilded one side of his profile while the blue moonlight washed the other.</p><p class="">&quot;Do you often escape your own palace?&quot; he asked.</p><p class="">&quot;I do not escape it,&quot; she said, glancing out over the sleeping courtyard. &quot;I simply remind myself that the sky belongs to no one.&quot;</p><p class="">For a long moment, he watched her profile—the delicate curve of her nose, the soft fullness of her lips, the steady rise and fall of her breath beneath the deep maroon silk. A quiet stillness seemed to settle over him, as though the noisy machinery of empires and treaties had suddenly fallen very far away.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>12</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 2 · The Stranger Beneath the Arches</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">&quot;You should be careful,&quot; she said at last, turning back to meet his eyes. &quot;If Senapati Vikram finds you speaking to the Maharani after midnight, he may accuse you of plotting treason before sunrise.&quot;</p><p class="">Devraj&#x27;s smile turned slow and undeniably warm. &quot;Then I will have to tell him I came looking for peace—and found something far more dangerous.&quot;</p><p class="">Heat rose faintly beneath Meher&#x27;s cheekbones. She held his gaze a second longer than propriety allowed, savoring the electric pull hum between them, before drawing her dignity back around her shoulders like silk.</p><p class="">&quot;Good night, Yuvraj Devraj,&quot; she whispered, slipping past him toward the shadowed archway. Her hair brushed close to his sleeve as she passed, leaving the lingering trace of jasmine in the air.</p><p class="">&quot;Until sunrise, Maharani,&quot; he called softly after her.</p><p class="">When Meher finally reached the safety of her bedchamber and lifted her heavy tiara onto the velvet stand, her heart was still racing—and for the first time in years, she found herself impatient for dawn.</p>
+                <div class="chapter-end-mark">── ✦ ──</div>
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>13</span>
+              </div>
+            </section>
+            
+        <section class="page ch-title-page">
+          <div class="ch-title-frame">
+            <div class="ch-title-top">Act I · The Gilded Cage</div>
+            <div class="ch-title-center">
+              <div class="ornament-gold">✦ ── ❖ ── ✦</div>
+              <span class="ch-title-num">Chapter 3</span>
+              <h2 class="calligraphy-title">Silk, Court, and Dangerous Glances</h2>
+              <div class="ornament-gold">── ✦ ──</div>
+              <p class="ch-title-quote">“A heartbeat of skin against skin. The gold around her wrist suddenly felt alive.”</p>
+            </div>
+            <div class="ch-title-footer">
+              <span>Under the Silver Moon</span>
+              <span>14</span>
+            </div>
+          </div>
+        </section>
+        
+        <section class="page image-page">
+          <img src="images/chapter3.jpg" alt="Silk, Court, and Dangerous Glances" />
+          <div class="img-bottom-fade"></div>
+          <div class="img-caption">
+            <span class="cap-num">Chapter 3</span>
+            <span class="cap-title">Silk, Court, and Dangerous Glances</span>
+          </div>
+        </section>
+        
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 3 · Silk, Court, and Dangerous Glances</span>
+            </div>
+            
+              <div class="prose">
+                <p class="first-para">The Durbar hall at dusk burned with gold.</p><p class="">Hundreds of brass oil lamps hung in tiered rings beneath the painted ceiling, turning the carved pillars warm and luminous. The scent of cardamom, rosewater, and polished stone hung thick in the air as courtiers draped in saffron, emerald, and ivory bowed in disciplined rows.</p><p class="">At the far end of the hall, seated high on her carved throne lined with crimson cushions, Meher appeared carved from calm itself. Her deep maroon velvet attire gleamed in the lantern light, her gold-and-maroon bangles stacked delicately down both wrists, the wide ruby-and-pearl choker resting high against her collarbone. Only Chitra, standing slightly behind her left shoulder, caught the barely perceptible lift of Meher&#x27;s chin when the herald announced the Southern Envoy.</p><p class="">Devraj walked down the marble aisle as though the silence belonged to him.</p><p class="">Today he wore ivory-and-gold silk, crisp and regal, a thin band of deep crimson woven into his sash—a color that echoed her own so subtly that no courtier could accuse him of meaning it, yet Meher felt it like a private whisper across the room.</p><p class="">Then the negotiations began—and the warmth in the hall chilled sharply.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>16</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 3 · Silk, Court, and Dangerous Glances</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">Senapati Vikram stepped forward, unrolling a thick parchment with practiced arrogance. &quot;The southern caravans use our mountain passes freely, Your Majesty,&quot; he declared, his voice booming off the pillars. &quot;It is only fair that Chandragarh double the toll and place garrison troops at the border gates. If Prince Devraj truly seeks friendship, he will prove it in silver.&quot;</p><p class="">A low murmur rippled through the ministers. Rajmata Vasudha watched quietly from the gallery above, her expression unreadable.</p><p class="">Meher leaned forward slightly, preparing to temper Vikram&#x27;s harshness—but Devraj spoke first.</p><p class="">&quot;Silver is easy to take by force,&quot; Devraj said calmly, his voice cutting effortlessly through the chatter without ever rising. &quot;Trust takes far longer to build. My kingdom does not fear a fair toll, Commander. We fear turning a bridge into a wall.&quot;</p><p class="">He turned his gaze directly up toward the throne—ignoring Vikram entirely.</p><p class="">&quot;If Chandragarh and the South share one pass under one seal,&quot; Devraj continued softly, &quot;neither kingdom needs to sleep with one hand on a sword. The gates stay open. The trade doubles for both sides. And your Maharani rules her borders without answering to men who mistake fear for strength.&quot;</p><p class="">Vikram&#x27;s jaw tightened sharply. Across the silent hall, Meher felt a slow, unmistakable smile tug at the corner of her mouth—before she veiled it behind the quiet incline of her head.</p><p class="">&quot;A thoughtful proposal, Envoy,&quot; she said evenly. &quot;The council will review the terms before we sign.&quot;</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>17</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 3 · Silk, Court, and Dangerous Glances</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">For the rest of the hour, every time another minister spoke, Devraj&#x27;s eyes would drift back to her throne. A brief glance when a point amused him. A lingering look when she tucked a stubborn lock of hair behind her ruby earring. By the time the hall emptied into the cool evening corridors, Meher felt breathless from a conversation they had barely spoken aloud.</p><p class="">She dismissed her attendants near the lamp-lit gallery overlooking the courtyard, craving a moment alone before the banquet.</p><p class="">She turned the corner—and stopped short.</p><p class="">Devraj stood beside the stone balustrade, waiting in the golden half-light.</p><p class="">&quot;You enjoy making enemies of my generals,&quot; she teased softly.</p><p class="">&quot;Only when they underestimate you,&quot; he replied, stepping closer.</p><p class="">A stray breeze caught the silk kerchief tucked lightly into Meher&#x27;s hand, fluttering it toward the marble floor. Both of them reached for it at the exact same instant.</p><p class="">Devraj caught it first—and as he rose to place it back into her palm, his fingertips brushed cleanly against the inside of her wrist, sliding just over the rim of her warm gold bangles.</p><p class="">It was barely a touch. A heartbeat of skin against skin.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>18</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 3 · Silk, Court, and Dangerous Glances</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">Yet Meher&#x27;s breath hitched audibly in her throat. The gold around her wrist suddenly felt heavy, warm, alive. Neither of them pulled back right away. Devraj&#x27;s dark eyes dropped to her parted lips, then rose slowly back to her widened gaze, his thumb resting a fraction of a second against the fluttering pulse beneath her skin.</p><p class="">&quot;Forgive me,&quot; he murmured, though his voice sounded anything but sorry.</p><p class="">&quot;Do not apologize for returning what belongs to me,&quot; she whispered back, closing her fingers softly around the silk—and almost, almost around his hand—before stepping away into the lantern glow.</p>
+                <div class="chapter-end-mark">── ✦ ──</div>
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>19</span>
+              </div>
+            </section>
+            
+        <section class="page ch-title-page">
+          <div class="ch-title-frame">
+            <div class="ch-title-top">Act II · Closer Than Breath</div>
+            <div class="ch-title-center">
+              <div class="ornament-gold">✦ ── ❖ ── ✦</div>
+              <span class="ch-title-num">Chapter 4</span>
+              <h2 class="calligraphy-title">The Lotus Courtyard Rain</h2>
+              <div class="ornament-gold">── ✦ ──</div>
+              <p class="ch-title-quote">“Tell me to step back, Meher, and I will.” — “And if I don’t?”</p>
+            </div>
+            <div class="ch-title-footer">
+              <span>Under the Silver Moon</span>
+              <span>20</span>
+            </div>
+          </div>
+        </section>
+        
+        <section class="page image-page">
+          <img src="images/chapter4.jpg" alt="The Lotus Courtyard Rain" />
+          <div class="img-bottom-fade"></div>
+          <div class="img-caption">
+            <span class="cap-num">Chapter 4</span>
+            <span class="cap-title">The Lotus Courtyard Rain</span>
+          </div>
+        </section>
+        
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 4 · The Lotus Courtyard Rain</span>
+            </div>
+            
+              <div class="prose">
+                <p class="first-para">The monsoon did not warn Chandragarh; it arrived like a sudden sigh from the sky.</p><p class="">Halfway through the evening, warm, heavy drops began to drum across the dark leaves of the garden and dimple the still surface of the lotus pond. Meher had slipped out toward the eastern pavilion to inspect the lanterns before the storm broke—only to find herself trapped beneath the carved sandstone roof as the rain thickened into a shimmering silver curtain.</p><p class="">Water misted through the open arches, kissing her bare shoulders and dampening the heavy waves of her hair until dark curls clung softly to the sides of her neck. She laughed quietly to herself, holding one palm out to catch the cool rain falling off the scalloped eaves.</p><p class="">&quot;You seem determined to catch a chill before you sign my treaty.&quot;</p><p class="">She spun quickly—and found Devraj shaking rain from his shoulders at the edge of the pavilion, his dark hair slightly tousled, his ivory collar damp and clinging slightly to the strong line of his throat.</p><p class="">&quot;You follow me,&quot; she accused, though there was no anger left in her voice—only a breathless, fluttering warmth.</p><p class="">&quot;I was trying to stay out of Vikram&#x27;s sight,&quot; he admitted softly, stepping out of the spray and closer toward the dry stone center. &quot;Though I confess, when I saw you vanish toward the courtyard, I had no intention of turning back.&quot;</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>22</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 4 · The Lotus Courtyard Rain</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">The rain grew louder around them, turning the pavilion into an island of candlelight and sound. Outside, the lotus blossoms bobbed beneath the falling silver; inside, the air grew thick with the scent of wet sandstone, jasmine, and warmth.</p><p class="">Devraj stopped scarcely a breath away from her.</p><p class="">This time, there was no court, no marble distance, no careful formality holding them apart. Meher could see the faint rise and fall of his chest, the flecks of amber mirrored in the dark centers of his eyes. Her heart tapped a fast, restless rhythm beneath her maroon bodice.</p><p class="">Slowly—so slowly she could have stepped away a dozen times—Devraj lifted his hand.</p><p class="">His fingers brushed a damp, clinging wave of dark hair from her cheek and tucked it gently behind her ear. His knuckles lingered against the warm curve of her jaw, tracing lightly downward until his thumb hovered just beside the corner of her mouth.</p><p class="">Meher&#x27;s breath left her in a soft, shivering hush. She leaned slightly into his palm without meaning to.</p><p class="">&quot;Tell me to step back, Meher,&quot; Devraj whispered, his voice rough and dangerously quiet against the rush of the rain. It was the first time he had spoken her name without her title—and it landed inside her chest like a spark against silk. &quot;Tell me to step back, and I will.&quot;</p><p class="">She looked up through damp lashes, trembling softly between everything she had been raised to guard and everything she suddenly wanted to surrender.</p><p class="">&quot;And if I don&#x27;t?&quot; she breathed.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>23</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 4 · The Lotus Courtyard Rain</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">Devraj closed his eyes for a fraction of a second—as if holding himself back took every ounce of restraint he possessed. Then he leaned in just enough to rest his warm forehead gently against hers.</p><p class="">They stood like that inside the silver roar of the monsoon, sharing the same breathless air, his fingertips warm against her cheek, her hand lifting slowly to rest flat against the steady hammering of his heart. They did not kiss—not yet—and the ache of that closeness stretched sweeter and tighter than any touch could have been.</p><p class="">When the rain finally softened to a faint mist, they stepped apart reluctantly, their eyes lingering with a silent promise neither of them bothered to hide anymore.</p>
+                <div class="chapter-end-mark">── ✦ ──</div>
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>24</span>
+              </div>
+            </section>
+            
+        <section class="page ch-title-page">
+          <div class="ch-title-frame">
+            <div class="ch-title-top">Act II · Closer Than Breath</div>
+            <div class="ch-title-center">
+              <div class="ornament-gold">✦ ── ❖ ── ✦</div>
+              <span class="ch-title-num">Chapter 5</span>
+              <h2 class="calligraphy-title">Midnight in the Mirror Chamber</h2>
+              <div class="ornament-gold">── ✦ ──</div>
+              <p class="ch-title-quote">“There are no historians here, Yuvraj. No witnesses.”</p>
+            </div>
+            <div class="ch-title-footer">
+              <span>Under the Silver Moon</span>
+              <span>25</span>
+            </div>
+          </div>
+        </section>
+        
+        <section class="page image-page">
+          <img src="images/chapter5.jpg" alt="Midnight in the Mirror Chamber" />
+          <div class="img-bottom-fade"></div>
+          <div class="img-caption">
+            <span class="cap-num">Chapter 5</span>
+            <span class="cap-title">Midnight in the Mirror Chamber</span>
+          </div>
+        </section>
+        
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 5 · Midnight in the Mirror Chamber</span>
+            </div>
+            
+              <div class="prose">
+                <p class="first-para">Chitra was far too clever to believe the Maharani simply wanted fresh air after the banquet.</p><p class="">&quot;Wear the ruby earrings that make the lamps jealous,&quot; Chitra whispered with a wicked grin as she unfastened the outer ceremonial drape from Meher&#x27;s shoulders and smoothed the heavy maroon waves cascading down her back. &quot;And if Senapati Vikram asks where you went, I&#x27;ll tell him you are praying for wisdom.&quot;</p><p class="">&quot;Wisdom,&quot; Meher echoed softly, glancing at her reflection with flushed cheeks. &quot;Yes. Something like that.&quot;</p><p class="">Past midnight, she slipped barefoot down the quiet mosaic corridor toward the <em>Sheesh Mahal</em>—the private Hall of Mirrors tucked high behind the royal gardens. She expected silence and cool stone.</p><p class="">Instead, as she pushed open the carved teak door, a thousand golden stars burst alive around her.</p><p class="">A single tall brass candelabra burned in the center of the marble floor, and its flames multiplied endlessly across the curved walls and arched ceiling—tiny convex mirrors catching every flicker, every shadow, every shimmering glint of light.</p><p class="">And standing silently beneath the glittering dome, hands clasped behind his back, was Devraj.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>27</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 5 · Midnight in the Mirror Chamber</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">He looked up the instant the door clicked shut behind her. For a breathless second, he simply stared—taking in the sight of her framed by candlelight and mirrors, her deep maroon attire catching the gold reflections, her dark hair spilling loose over her shoulders, her eyes wide and glowing.</p><p class="">&quot;I didn&#x27;t know if you would come,&quot; he said softly.</p><p class="">&quot;You sent no note,&quot; Meher answered, stepping slowly forward until her bare feet stopped inside the warm circle of candlelight.</p><p class="">&quot;I didn&#x27;t need to.&quot; He stepped toward her, holding out one hand—palm open, quiet, unhurried. &quot;From the balcony below, I can hear the musicians packing up in the courtyard. They always play one slow melody before midnight ends. Dance with me.&quot;</p><p class="">She looked down at his hand, then up into his steady dark eyes. &quot;There are no historians here, Yuvraj. No witnesses.&quot;</p><p class="">&quot;All the better,&quot; he murmured. &quot;Then this belongs entirely to us.&quot;</p><p class="">Meher laid her hand in his.</p><p class="">His fingers closed warmly around hers, drawing her gently inward until there was scarcely an inch between them. His other arm slipped slowly around her waist, resting firmly against the bare curve of her lower back. A delicate cascade of chimes trembled from her bangles as she lifted her free hand to rest against his broad shoulder.</p><p class="">The faint, aching notes of a distant sitar drifted in through the high latticework windows.</p><p class="">Slowly, they began to turn.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>28</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 5 · Midnight in the Mirror Chamber</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">Every mirror around them caught the movement—a hundred reflections of maroon silk and midnight cloth swirling together inside endless pools of golden firelight. Devraj&#x27;s hand pressed slightly closer at her waist, guiding her effortlessly until her chest brushed his with every quiet turn.</p><p class="">&quot;Do you know,&quot; he murmured against the curve of her temple, his breath warm and dizzying against her skin, &quot;how impossible it was to sit across from you in the Durbar today and pretend I didn&#x27;t want to do this?&quot;</p><p class="">Meher tilted her head back just enough to watch the candlelight flicker across his jaw. &quot;You pretended very well.&quot;</p><p class="">&quot;I was barely surviving,&quot; he whispered.</p><p class="">He stopped turning. The quiet music lingered faintly in the air, wrapping around them like warm silk. His hand slid gently up from her waist along the curve of her spine, drawing her flush against him, while his other fingers tilted her chin softly upward.</p><p class="">Slowly, his lips brushed her temple—tender, reverent—then drifted down along the delicate line of her cheekbone, pausing right below her ruby earring where her pulse beat wildly beneath her skin.</p><p class="">&quot;Meher...&quot; he breathed against her ear, sending a trembling shiver down the entire length of her spine.</p><p class="">She didn&#x27;t hesitate anymore. Her fingers tightened softly against his shoulder, and she turned her face upward to claim him.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>29</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 5 · Midnight in the Mirror Chamber</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">The kiss began slow—almost fragile—a quiet release of days spent aching across crowded halls and shadowed arches. His lips were warm and steady, coaxing a soft sigh from her throat as he tilted her head gently to deepen it. Every ounce of royal restraint vanished inside the shimmering chamber of mirrors. Her hands slid up to frame his face, her stacked bangles singing softly as he pulled her tighter against his chest, kissing her as though the night might vanish if he let her go.</p><p class="">When they finally parted—both breathless, foreheads pressed close, lips still tingling—the thousand tiny mirrors around them seemed to burn twice as bright.</p>
+                <div class="chapter-end-mark">── ✦ ──</div>
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>30</span>
+              </div>
+            </section>
+            
+        <section class="page ch-title-page">
+          <div class="ch-title-frame">
+            <div class="ch-title-top">Act II · Closer Than Breath</div>
+            <div class="ch-title-center">
+              <div class="ornament-gold">✦ ── ❖ ── ✦</div>
+              <span class="ch-title-num">Chapter 6</span>
+              <h2 class="calligraphy-title">Whispers Until Dawn</h2>
+              <div class="ornament-gold">── ✦ ──</div>
+              <p class="ch-title-quote">“Keep it because wherever I go, there is no part of my loyalty that doesn’t belong to you first.”</p>
+            </div>
+            <div class="ch-title-footer">
+              <span>Under the Silver Moon</span>
+              <span>31</span>
+            </div>
+          </div>
+        </section>
+        
+        <section class="page image-page">
+          <img src="images/chapter6.jpg" alt="Whispers Until Dawn" />
+          <div class="img-bottom-fade"></div>
+          <div class="img-caption">
+            <span class="cap-num">Chapter 6</span>
+            <span class="cap-title">Whispers Until Dawn</span>
+          </div>
+        </section>
+        
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 6 · Whispers Until Dawn</span>
+            </div>
+            
+              <div class="prose">
+                <p class="first-para">Neither of them wanted to return to the palace corridors where walls had ears and every lantern seemed to carry a warning.</p><p class="">Devraj guided her silently through the narrow side archway opening onto the private silk-draped alcove above the gardens. Deep crimson and ivory cushions lay scattered along a low marble divan, ringed by low brass bowls floating fresh rose petals and flickering camphor flames. Beyond the open arch, the full moon drifted slowly downward toward the dark edge of the hills, wrapping the entire valley in blue silver light.</p><p class="">Meher sank gracefully onto the velvet cushions, her heavy maroon waves spilling across her shoulders and over the gold embroidery of her attire. Devraj knelt beside her, slipping off his outer ceremonial sash before taking her hands gently into his.</p><p class="">&quot;You look lighter here,&quot; he said softly, his thumbs tracing slow, soothing circles across her palms. &quot;When I saw you on the throne today, you looked breathtaking—and painfully unreachable.&quot;</p><p class="">A faint, wistful smile touched her lips. &quot;That is what they train us to be. My grandmother always says the marble halls remember every weakness. Every painting in the north gallery shows a queen who forgot how to laugh before she turned thirty.&quot;</p><p class="">Devraj watched her quietly, his dark eyes softening with a tenderness that made something tight inside her chest finally unravel.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>33</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 6 · Whispers Until Dawn</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">Slowly, he slipped the heavy antique gold signet ring from his right hand—bearing the crest of the Southern House—and placed it gently into the center of her palm, closing her slender fingers softly over it.</p><p class="">&quot;What is this?&quot; she whispered.</p><p class="">&quot;A promise without ink,&quot; Devraj replied, his voice low and steady. &quot;Keep it. Not for a treaty. Not for your ministers. Keep it because wherever I go after Chandragarh, there is no part of my loyalty that doesn&#x27;t belong to you first.&quot;</p><p class="">Meher&#x27;s breath caught. No prince had ever offered her something that demanded nothing in return.</p><p class="">Slowly, she leaned forward and kissed the corner of his mouth—soft, grateful, lingering. Devraj let out a quiet groan, his fingers sliding warmly around the nape of her neck beneath the thick veil of her dark hair as he drew her gently down against the silk cushions beside him.</p><p class="">The night turned languid and breathless around them.</p><p class="">His lips moved slowly from her mouth down the tender curve of her jaw, trailing warm, unhurried kisses along the side of her throat until she arched softly beneath him, a quiet sigh escaping her lips. Carefully, tenderly, he paused just above the ruby-and-pearl choker resting along her collarbone, his fingers brushing gently against the clasp before trailing feather-light down the warm skin of her shoulder.</p><p class="">&quot;You are shivering,&quot; he whispered, hovering close over her, looking down at her flushed face and glowing eyes.</p><p class="">&quot;Not from the cold,&quot; Meher breathed, threading her fingers straight into his thick dark hair and pulling him softly back down to her.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>34</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 6 · Whispers Until Dawn</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">He kissed her deeply, reverently—taking his time as if memorizing every curve, every sigh, every tremor that answered his touch. The faint chime of her gold bangles and anklets blended softly with the whisper of the breeze through the silk curtains. Beneath them, the rose petals bruised gently, releasing their sweet, dizzying scent into the amber candlelight.</p><p class="">For the first time in her life, Maharani Meher was not thinking about borders, generals, or dawn. She was simply a woman wrapped in warmth, candlelight, and a man who held her as though she were the only fragile, precious thing in the world.</p><p class="">Hours later, as the moon began to pale softly along the edge of the indigo horizon, she fell briefly asleep with her head resting over the calm, steady rhythm of his heart—his arm draped protectively around her waist, their hands still tangled together in the soft glow of dying candles.</p>
+                <div class="chapter-end-mark">── ✦ ──</div>
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>35</span>
+              </div>
+            </section>
+            
+        <section class="page ch-title-page">
+          <div class="ch-title-frame">
+            <div class="ch-title-top">Act III · Shadows at the Gate</div>
+            <div class="ch-title-center">
+              <div class="ornament-gold">✦ ── ❖ ── ✦</div>
+              <span class="ch-title-num">Chapter 7</span>
+              <h2 class="calligraphy-title">The Whispered Betrayal</h2>
+              <div class="ornament-gold">── ✦ ──</div>
+              <p class="ch-title-quote">“A queen may afford a lover. She can never afford a weakness.”</p>
+            </div>
+            <div class="ch-title-footer">
+              <span>Under the Silver Moon</span>
+              <span>36</span>
+            </div>
+          </div>
+        </section>
+        
+        <section class="page image-page">
+          <img src="images/chapter7.jpg" alt="The Whispered Betrayal" />
+          <div class="img-bottom-fade"></div>
+          <div class="img-caption">
+            <span class="cap-num">Chapter 7</span>
+            <span class="cap-title">The Whispered Betrayal</span>
+          </div>
+        </section>
+        
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 7 · The Whispered Betrayal</span>
+            </div>
+            
+              <div class="prose">
+                <p class="first-para">Morning arrived far too sharply.</p><p class="">The golden warmth of the alcove vanished the moment Senapati Vikram strode unannounced into the royal council chamber, his boots striking the marble floor like drums. Sunlight poured mercilessly through the high arched windows, illuminating the dust drifting between silent ministers and pale courtiers.</p><p class="">Vikram laid a crumpled, wax-sealed parchment squarely on the table before Meher.</p><p class="">&quot;A rider was intercepted at the northern pass two hours before dawn,&quot; he announced loudly enough for every pillar to echo. &quot;Carrying this toward the Southern border.&quot;</p><p class="">Meher picked it up with steady fingers—though a cold knot tightened instantly in her stomach.</p><p class="">Inside, written in brisk formal script, were numbers, troop movements, and a single devastating clause promising control of Chandragarh&#x27;s mountain pass once the Maharani signed the friendship treaty. At the bottom sat the wax seal of the Southern delegation.</p><p class="">The chamber erupted into angry whispers.</p><p class="">&quot;He played the gracious envoy while eyeing our gates!&quot; one elder cried.</p><p class="">&quot;Cancel the treaty at once!&quot; another demanded.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>38</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 7 · The Whispered Betrayal</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">Above them all, Rajmata Vasudha rose slowly from her gallery seat. Her voice did not shake, yet it cut through the entire hall like cold steel.</p><p class="">&quot;Meher,&quot; the grandmother said gently—and somehow the gentleness hurt far more than anger. &quot;A queen may afford a lover. She can never afford a weakness.&quot;</p><p class="">The room seemed to tilt slightly beneath Meher&#x27;s feet. She forced her back straight, forced her face into the serene marble mask she had worn all her life—while inside, the warmth of the Sheesh Mahal cracked cleanly down the middle.</p><p class="">An hour later, she met Devraj alone inside the sunlit colonnade outside his guest wing. The courtyard was bright, stark, unforgiving—not a trace of moonlight left to soften the distance between them.</p><p class="">She held the letter out between two trembling fingers.</p><p class="">Devraj read it silently. When he looked back up, there was no guilt in his dark eyes—only a deep, aching disappointment.</p><p class="">&quot;You believe I wrote this?&quot; he asked quietly.</p><p class="">&quot;I don&#x27;t know what to believe anymore!&quot; Meher&#x27;s voice caught—barely louder than a whisper, sharp with hurt and panic. &quot;It carries your seal, Devraj. My entire council watched me defend your proposal yesterday. Do you have any idea what happens if I am wrong?&quot;</p><p class="">He stepped half a pace closer, then forced himself to stop when she flinched slightly away.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>39</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 7 · The Whispered Betrayal</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">&quot;I didn&#x27;t ask you to gamble your kingdom,&quot; he said evenly, though something bruised darkened his voice. &quot;I asked you to know me. I told you last night my loyalty belonged to you—and I don&#x27;t trade pieces of my honor for mountain passes.&quot;</p><p class="">&quot;Then prove it!&quot; she begged softly, tears stinging hot behind her lashes. &quot;Give me something I can lay before the council!&quot;</p><p class="">Devraj stared at her for a long, devastating moment.</p><p class="">&quot;If a forged seal weighs more than everything between us beneath that moon,&quot; he murmured quietly, &quot;then there is nothing left for me to prove. I will leave before dawn.&quot;</p><p class="">He bowed once—formal, immaculate, cold—and walked away down the sunlit gallery, leaving Meher clutching the parchment hard enough to tremble against her chest.</p>
+                <div class="chapter-end-mark">── ✦ ──</div>
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>40</span>
+              </div>
+            </section>
+            
+        <section class="page ch-title-page">
+          <div class="ch-title-frame">
+            <div class="ch-title-top">Act III · Shadows at the Gate</div>
+            <div class="ch-title-center">
+              <div class="ornament-gold">✦ ── ❖ ── ✦</div>
+              <span class="ch-title-num">Chapter 8</span>
+              <h2 class="calligraphy-title">The Quiet Proof</h2>
+              <div class="ornament-gold">── ✦ ──</div>
+              <p class="ch-title-quote">“She burst out into the marble corridor barefoot—her anklets ringing frantically against the stone.”</p>
+            </div>
+            <div class="ch-title-footer">
+              <span>Under the Silver Moon</span>
+              <span>41</span>
+            </div>
+          </div>
+        </section>
+        
+        <section class="page image-page">
+          <img src="images/chapter8.jpg" alt="The Quiet Proof" />
+          <div class="img-bottom-fade"></div>
+          <div class="img-caption">
+            <span class="cap-num">Chapter 8</span>
+            <span class="cap-title">The Quiet Proof</span>
+          </div>
+        </section>
+        
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 8 · The Quiet Proof</span>
+            </div>
+            
+              <div class="prose">
+                <p class="first-para">Silence returned to Meher&#x27;s chambers by twilight—heavier and colder than it had ever been before.</p><p class="">She sat beside the small carved writing desk, staring down at the wax seal on the intercepted letter. Beside it lay Devraj&#x27;s heavy gold signet ring, gleaming faintly in the amber flicker of a single oil lamp.</p><p class="">Something felt wrong.</p><p class="">She couldn&#x27;t name it at first—until Chitra stepped quietly inside with a cup of untouched saffron milk, peering curiously over Meher&#x27;s shoulder.</p><p class="">&quot;That&#x27;s strange,&quot; Chitra murmured, leaning closer to the lamp.</p><p class="">&quot;What is?&quot;</p><p class="">&quot;The wax,&quot; Chitra said, pointing a delicate finger at the dark crimson rim. &quot;Look at the sheen inside the ridge. Southern seals are pressed in pure lac—matte and brittle. That dark glassy tint...&quot; She looked up slowly, eyes widening. &quot;That&#x27;s the private resin dye Senapati Vikram keeps in the armory archives for his dispatches.&quot;</p><p class="">Meher&#x27;s heart stopped cold for one full beat—then exploded into motion.</p><p class="">Together they swept into the quiet royal archive beneath the lantern-lit stairs. Within minutes, behind a locked drawer marked with Vikram&#x27;s garrison crest, they found the matching stick of dark glossy wax—and a freshly cut metal mold duplicating the Southern crest down to the smallest flawed leaf.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>43</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 8 · The Quiet Proof</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">The truth struck like thunder. Vikram hadn&#x27;t feared invasion—he had feared peace. A shared pass meant no bloated garrison budget, no iron grip over the border, no reason for a young queen to keep depending on an ambitious commander.</p><p class="">&quot;Guards!&quot; Meher commanded sharply, her voice ringing with sudden fierce clarity. &quot;Seal the armory. Place Senapati Vikram under house arrest until sunrise.&quot;</p><p class="">Then she glanced toward the tall arched window overlooking the courtyard—where torches were moving slowly near the outer gate.</p><p class="">&quot;Chitra,&quot; Meher whispered, breath catching. &quot;His horses...&quot;</p><p class="">&quot;They&#x27;re leaving now!&quot; Chitra gasped.</p><p class="">Meher didn&#x27;t wait for a cloak. She didn&#x27;t wait for sandals.</p><p class="">Lifting the edge of her deep maroon attire just enough to run, she burst out into the marble corridor barefoot—her gold anklets ringing frantically against the stone, her thick dark wavy hair flying loose behind her shoulders like a banner in the wind.</p><p class="">Torchlight blurred past her in streaks of amber and gold. Down the winding stairs. Past startled guards who bowed too slowly to stop her. Straight through the long echoing colonnade toward the outer courtyard where the moon hung low and pale against the indigo sky.</p>
+                <div class="chapter-end-mark">── ✦ ──</div>
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>44</span>
+              </div>
+            </section>
+            
+        <section class="page ch-title-page">
+          <div class="ch-title-frame">
+            <div class="ch-title-top">Act IV · Chosen by the Moon</div>
+            <div class="ch-title-center">
+              <div class="ornament-gold">✦ ── ❖ ── ✦</div>
+              <span class="ch-title-num">Chapter 9</span>
+              <h2 class="calligraphy-title">Stay</h2>
+              <div class="ornament-gold">── ✦ ──</div>
+              <p class="ch-title-quote">“I just came to say—don’t leave.” — “I never packed my heart.”</p>
+            </div>
+            <div class="ch-title-footer">
+              <span>Under the Silver Moon</span>
+              <span>45</span>
+            </div>
+          </div>
+        </section>
+        
+        <section class="page image-page">
+          <img src="images/chapter9.jpg" alt="Stay" />
+          <div class="img-bottom-fade"></div>
+          <div class="img-caption">
+            <span class="cap-num">Chapter 9</span>
+            <span class="cap-title">Stay</span>
+          </div>
+        </section>
+        
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 9 · Stay</span>
+            </div>
+            
+              <div class="prose">
+                <p class="first-para">The iron-bound gates stood half-open beneath swaying lanterns.</p><p class="">Mounted beside the lead saddlehorse, draped in his dark traveling cloak, Devraj paused to tighten the leather strap one last time. The courtyard smelled of cool night dust and distant woodsmoke.</p><p class="">Then a clear, breathless voice cut straight through the stillness.</p><p class="">&quot;Devraj!&quot;</p><p class="">He froze. Slowly, his dark eyes lifted—and found Meher standing barefoot at the edge of the arched gallery, chest heaving softly, her cheeks flushed warm with effort, her loose dark hair tumbling wildly around her shoulders.</p><p class="">Before the guards could even glance away, she crossed the moonlit stone in a rush—stopping scarcely an inch in front of him as he swung swiftly down from the stirrup.</p><p class="">Her fingers gripped the front of his midnight cloak with sudden, desperate strength.</p><p class="">&quot;I came with no seal,&quot; she gasped softly, tears finally spilling bright and unashamed down her warm cheeks. &quot;I forged no treaties tonight, Devraj. I just came to say—don&#x27;t leave.&quot;</p><p class="">Every trace of royal distance melted out of his expression.</p><p class="">His large hands lifted immediately to cradle her face, his thumbs brushing away the trembling warmth of her tears as she tilted her chin straight up toward him.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>47</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Chapter 9 · Stay</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">&quot;I never packed my heart,&quot; he whispered, his voice breaking gently around the edges.</p><p class="">She pulled him down without another word—into a fierce, dizzying kiss filled with relief, terror, longing, and everything they had nearly lost to pride and forged wax. Devraj caught her cleanly around the waist, lifting her bare feet right off the cold courtyard stone as he spun her slightly toward the shadow of the glowing arch, kissing her as though nothing in either kingdom could ever pry her out of his arms again.</p><p class="">When they finally stopped to catch their breath, Meher pressed her forehead tightly against his, laughing softly through her tears.</p><p class="">&quot;Vikram used his own dye on the seal,&quot; she whispered. &quot;He wanted you gone before sunrise.&quot;</p><p class="">Devraj brushed a soft kiss straight onto the tip of her nose, then gently placed her ringless hand over his heart—lifting his other hand to tuck her hair back behind her ruby earring.</p><p class="">&quot;Then it&#x27;s a very good thing,&quot; he murmured warmly, &quot;that my queen runs faster than her guards.&quot;</p><p class="">He didn&#x27;t set her down right away. With one arm beneath her knees and the other firm around her back, he carried her straight back beneath the flickering golden arches toward the marble terrace where the full moon was waiting for them.</p>
+                <div class="chapter-end-mark">── ✦ ──</div>
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>48</span>
+              </div>
+            </section>
+            
+        <section class="page ch-title-page">
+          <div class="ch-title-frame">
+            <div class="ch-title-top">Act IV · Chosen by the Moon</div>
+            <div class="ch-title-center">
+              <div class="ornament-gold">✦ ── ❖ ── ✦</div>
+              <span class="ch-title-num">Epilogue</span>
+              <h2 class="calligraphy-title">Queen of Her Own Night</h2>
+              <div class="ornament-gold">── ✦ ──</div>
+              <p class="ch-title-quote">“The crown had taught her how to rule the kingdom; the moonlight taught her how to belong to herself—and to him.”</p>
+            </div>
+            <div class="ch-title-footer">
+              <span>Under the Silver Moon</span>
+              <span>49</span>
+            </div>
+          </div>
+        </section>
+        
+        <section class="page image-page">
+          <img src="images/chapter10.jpg" alt="Queen of Her Own Night" />
+          <div class="img-bottom-fade"></div>
+          <div class="img-caption">
+            <span class="cap-num">Epilogue</span>
+            <span class="cap-title">Queen of Her Own Night</span>
+          </div>
+        </section>
+        
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Epilogue · Queen of Her Own Night</span>
+            </div>
+            
+              <div class="prose">
+                <p class="first-para">One season later, the western balcony of Chandragarh glowed brighter than ever.</p><p class="">The friendship treaty between Chandragarh and the Southern Kingdom sat framed inside the royal archive—signed openly in bright sunlit ink, fair to both courts, written completely on Maharani Meher&#x27;s terms. Senapati Vikram had been quietly dismissed to an outer estate far from the throne, and the mountain pass hummed peacefully with caravans carrying silk, spices, and laughter between the valleys.</p><p class="">Tonight, there were no negotiations waiting at sunrise.</p><p class="">Only the luminous full moon hanging high inside the deep indigo sky, hundreds of golden candelabras flickering steadily along the sandstone pillars, and fresh crimson rose petals scattered generously across the reflective marble floor.</p><p class="">Meher stood barefoot by the carved balustrade, letting the gentle breeze lift the thick dark waves drifting freely down her back. Her deep maroon velvet attire shimmered softly in the warm amber glow, every stitch of gold floral embroidery and every ruby-and-pearl jewel catching the silver light.</p><p class="">She smiled quietly out at the sleeping gardens—no longer wondering if the palace felt cold.</p><p class="">Soft footsteps approached from the shadow of the farthest arch. She didn&#x27;t even need to turn around.</p>
+                
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>51</span>
+              </div>
+            </section>
+            
+            <section class="page text-page">
+              
+            <div class="running-head">
+              <span>Epilogue · Queen of Her Own Night</span>
+            </div>
+            
+              <div class="prose">
+                <p class="">Warm arms slipped smoothly around her waist from behind, drawing her gently back against a broad, steady chest. A slow, familiar warmth swept straight through her pulse as Devraj lowered his head and pressed a lingering, tender kiss right below her ruby earring, where her skin smelled faintly of jasmine and candlelight.</p><p class="">&quot;I thought I warned you about sneaking up on a queen&#x27;s silence,&quot; Meher teased softly, tilting her head back to rest against his shoulder.</p><p class="">&quot;And I thought I warned you,&quot; Devraj murmured against her cheek, his voice warm with quiet laughter, &quot;that I intend to keep every secret you hide on this balcony.&quot;</p><p class="">His hand slid down gently to lace his fingers securely with hers over the curved gold of her waist chain—where his antique signet ring still rested beside her own ruby rings, gleaming peacefully in the silver light.</p><p class="">Above them, the full moon drifted serenely across the dark sky.</p><p class="closing-line"><em>The crown had taught her how to rule the kingdom; the moonlight taught her how to belong to herself—and to him.</em></p>
+                <div class="chapter-end-mark">── ✦ ──</div>
+              </div>
+              <div class="page-footer">
+                <span>Under the Silver Moon</span>
+                <span>52</span>
+              </div>
+            </section>
+            
+    <section class="page back-page">
+      <div class="full-img-wrap">
+        <img src="images/back_cover.png" class="back-img" alt="Under the Silver Moon Back Cover" />
+        <div class="back-overlay"></div>
+      </div>
+      <div class="book-frame back-frame-inner">
+        <div class="back-top-ornament">✦ ── ❖ ── ✦</div>
+        <div class="back-center">
+          <p class="back-quote">
+            “The crown had taught her how to rule the kingdom; the moonlight taught her how to belong to herself—and to him.”
+          </p>
+          <div class="ornament-gold">── ✦ ──</div>
+          <p class="back-blurb">
+            Beneath the silver moon of Chandragarh, a guarded queen discovers that the most dangerous treaty of all is the one written between two hearts.
+          </p>
+        </div>
+        <div class="back-bottom">
+          <p class="back-fin">THE END</p>
+          <p class="back-credit">Under the Silver Moon · Illustrated Royal Romance</p>
+        </div>
+      </div>
+    </section>
+    
+</body>
+</html>
